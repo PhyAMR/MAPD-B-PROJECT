@@ -135,6 +135,15 @@ source ~/.bashrc
 
 ---
 
-## Done!
+## 7. (Optional) Test the Cluster & Stop Your Worker
 
-You do **not** need to edit `spark-env.sh`, edit `workers`, or run `start-all.sh`—those are handled on the **Master** node. Once you finish step 6, let the master owner know so they can start and test the full cluster.
+Once the **Master** has started the cluster (`start-all.sh`), you can verify the connection from your VM:
+
+```bash
+source ~/pyvenv/bin/activate
+python3 -c '
+from pyspark.sql import SparkSession
+spark = SparkSession.builder.master("spark://master:7077").appName("Test").getOrCreate()
+print("Count:", spark.sparkContext.parallelize(range(10_000)).count())
+spark.stop()
+'
