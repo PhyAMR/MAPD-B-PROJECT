@@ -77,16 +77,15 @@ Download the Spark 4.1.1 binaries, extract them, move them to `/usr/local/spark`
 spark_version=4.1.1
 hadoop_version=3
 
-curl [https://archive.apache.org/dist/spark/spark-$](https://archive.apache.org/dist/spark/spark-$){spark_version}/spark-${spark_version}-bin-hadoop${hadoop_version}.tgz -o spark.tgz
-
+curl -fL "https://archive.apache.org/dist/spark/spark-${spark_version}/spark-${spark_version}-bin-hadoop${hadoop_version}.tgz" -o spark.tgz
 tar -xf spark.tgz
-
-sudo mv spark-${spark_version}-bin-hadoop${hadoop_version} /usr/local/spark
-
+sudo mv "spark-${spark_version}-bin-hadoop${hadoop_version}" /usr/local/spark
 rm spark.tgz
 
-echo "SPARK_HOME=/usr/local/spark" >> ~/.bashrc
-echo "export SPARK_HOME" >> ~/.bashrc
+{
+  echo "export SPARK_HOME=/usr/local/spark"
+  echo 'export PATH="$PATH:$SPARK_HOME/bin:$SPARK_HOME/sbin"'
+} >> ~/.bashrc
 source ~/.bashrc
 ```
 
