@@ -148,6 +148,20 @@ spark.stop()
 '
 ```
 
+
+If the master is not available use:
+
+```bash
+source ~/pyvenv/bin/activate
+python3 -c '
+from pyspark.sql import SparkSession
+spark = SparkSession.builder.master("local[4]").appName("Test").getOrCreate()
+print("Count:", spark.sparkContext.parallelize(range(10_000)).count())
+spark.stop()
+'
+```
+
+This way you can check the spark installation
 ---
 
 ## Repository Structure
@@ -206,6 +220,17 @@ spark-submit \
   --py-files src/data_loader.py,src/algorithm.py \
   src/benchmark.py
 ```
+
+Same as before, if the master is no available we can test the code with:
+
+```bash
+spark-submit \
+  --master local[4] \
+  --py-files src/data_loader.py,src/algorithm.py \
+  src/benchmark.py
+```
+
+
 
 ### 4. Save and push your changes when done
 Whenever you finish a work session, commit and push your work right away so the next teammate starts from the latest version:
