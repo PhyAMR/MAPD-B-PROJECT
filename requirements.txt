@@ -1,0 +1,9 @@
+numpy
+scipy
+pandas
+pyarrow
+scikit-learn
+matplotlib
+pytest
+notebook
+py4j==0.10.9.9
